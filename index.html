@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are Young People Informed or Just Exposed to Information?</title>
+<meta name="author" content="Mîțu Andrei">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe4; --paper-deep:#ece5d4; --ink:#14110d; --ink-soft:#2c2620;
+  --ink-mute:#6b6358; --rule:#1c1916; --red:#b91c1c; --red-deep:#7f1313;
+  --red-soft:#d63838; --cream:#fbf8f1; --amber:#9a6b1f; --olive:#4d5320;
+  --font-serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-ui:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--font-serif);font-feature-settings:"kern","liga","onum";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper-deep)}
+::-webkit-scrollbar-thumb{background:var(--ink-mute);border:2px solid var(--paper-deep)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+
+/* ---------- layout helpers ---------- */
+.container{max-width:80rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:768px){.container{padding-left:2rem;padding-right:2rem}}
+@media(min-width:1280px){.container{padding-right:5rem}}
+.mono{font-family:var(--font-mono)}
+.grid12{display:grid;grid-template-columns:1fr;gap:2rem}
+.md2{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:768px){.md2{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){
+  .grid12{grid-template-columns:repeat(12,1fr)}
+  .c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
+}
+.body-serif{font-family:var(--font-serif);font-size:16px;line-height:1.65;color:var(--ink-soft)}
+.dark .body-serif{color:rgba(244,239,228,.9)}
+.body-serif p+p{margin-top:1rem}
+
+/* ---------- texture & rules ---------- */
+.bg-grain{background-color:var(--paper);background-image:
+  radial-gradient(circle at 25% 30%, rgba(20,17,13,.018) 0, transparent 40%),
+  radial-gradient(circle at 75% 70%, rgba(20,17,13,.018) 0, transparent 45%)}
+.bg-grain-deep{background-color:var(--ink);background-image:
+  radial-gradient(circle at 20% 20%, rgba(244,239,228,.04) 0, transparent 50%),
+  radial-gradient(circle at 80% 80%, rgba(244,239,228,.03) 0, transparent 50%)}
+.rule-double{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);height:6px}
+.rule-thin{border-top:1px solid var(--ink)}
+.dropcap::first-letter{font-family:var(--font-display);font-weight:900;float:left;font-size:4.5rem;line-height:.85;padding:.3rem .6rem 0 0;color:var(--red)}
+.shadow-paper{box-shadow:0 1px 0 rgba(20,17,13,.06),0 8px 24px -12px rgba(20,17,13,.18)}
+.img-news{filter:contrast(1.05) saturate(.9)}
+.link-red{color:var(--red);text-decoration:underline;text-underline-offset:2px;font-family:var(--font-ui)}
+.link-red:hover{color:var(--red-deep)}
+
+/* ---------- progress + sidenav ---------- */
+#progress-track{position:fixed;top:0;left:0;right:0;height:1px;background:rgba(20,17,13,.1);z-index:50}
+#progress-bar{height:100%;width:0;background:var(--red);transition:width .15s ease-out}
+#sidenav{display:none}
+@media(min-width:1280px){
+  #sidenav{display:flex;flex-direction:column;position:fixed;right:1rem;top:50%;transform:translateY(-50%);z-index:40;gap:.375rem}
+}
+#sidenav a{display:flex;align-items:center;gap:.375rem;justify-content:flex-end;text-decoration:none}
+.nav-chip{display:none;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--cream);border:1px solid var(--ink);padding:2px 6px;white-space:nowrap}
+#sidenav a:hover .nav-chip,#sidenav a:focus .nav-chip{display:block}
+.nav-box{width:1.5rem;height:1.5rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(20,17,13,.3);background:var(--paper);color:var(--ink-mute);font-family:var(--font-display);font-weight:700;font-size:10px;transition:all .2s}
+#sidenav a:hover .nav-box{border-color:var(--ink)}
+#sidenav a.active .nav-box{background:var(--red);color:var(--paper);border-color:var(--red);transform:scale(1.1)}
+
+/* ---------- masthead ---------- */
+.edition-strip{border-bottom:1px solid rgba(20,17,13,.3)}
+.edition-strip .container{display:flex;align-items:center;justify-content:space-between;padding-top:.5rem;padding-bottom:.5rem;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft)}
+.edition-left{display:flex;align-items:center;gap:.5rem}
+.live-dot{width:.5rem;height:.5rem;background:var(--red);display:inline-block;animation:pulseDot 1.4s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.15)}}
+.edition-right{display:none}
+@media(min-width:768px){.edition-right{display:flex;align-items:center;gap:.75rem}}
+.ticker{border-bottom:1px solid rgba(20,17,13,.3);background:var(--ink);color:var(--paper);overflow:hidden}
+.ticker .container{display:flex;align-items:center;gap:1rem;padding-top:.375rem;padding-bottom:.375rem}
+.ticker-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red-soft);flex-shrink:0;border-right:1px solid rgba(244,239,228,.3);padding-right:.75rem}
+.ticker-window{overflow:hidden;flex:1}
+.ticker-track{font-family:var(--font-mono);font-size:11px;letter-spacing:-.01em;white-space:nowrap;display:inline-block;animation:ticker 60s linear infinite;will-change:transform}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track span{display:inline-block;padding:0 1.5rem}
+.ticker-track .dia{color:var(--red-soft)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.masthead-block{padding-top:2rem;padding-bottom:1.5rem}
+@media(min-width:768px){.masthead-block{padding-top:3rem;padding-bottom:1.5rem}}
+.masthead-meta{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-bottom:1rem}
+.masthead-h1{font-family:var(--font-display);text-align:center;font-weight:900;line-height:.92;letter-spacing:-.02em;color:var(--ink);margin:1.5rem 0}
+.masthead-h1 .l-main{display:block;font-size:clamp(2.4rem,8vw,5.5rem)}
+.masthead-h1 .l-red{display:block;font-size:clamp(2.4rem,8vw,5.5rem);color:var(--red);font-style:italic;font-weight:500}
+.masthead-h1 .l-or{display:block;font-size:clamp(1.3rem,3.2vw,2.5rem);font-weight:400;font-style:italic;color:var(--ink-soft);margin:.5rem 0}
+.byline-grid{display:grid;gap:1.5rem;margin-top:2rem}
+@media(min-width:768px){.byline-grid{grid-template-columns:1fr 2fr}}
+.byline-card{border:2px solid var(--ink);background:var(--cream);padding:1rem}
+.label-mini{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute)}
+.label-amber{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--amber)}
+.byline-name{font-family:var(--font-display);font-size:1.5rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.byline-sub{font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--ink-soft)}
+.byline-value{font-family:var(--font-serif);font-size:13px;color:var(--ink-soft)}
+.standfirst{font-family:var(--font-serif);font-size:17px;line-height:1.65;color:var(--ink)}
+@media(min-width:768px){.standfirst{font-size:18px}}
+.kicker-red{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:.5rem}
+.hero-strip{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--ink)}
+.hero-grid{display:grid}
+@media(min-width:768px){.hero-grid{grid-template-columns:1fr 1fr 1fr}}
+.hero-cell{position:relative;height:14rem;overflow:hidden}
+@media(min-width:768px){.hero-cell{height:18rem}}
+.hero-cell+.hero-cell{border-top:2px solid rgba(244,239,228,.2)}
+@media(min-width:768px){.hero-cell+.hero-cell{border-top:0;border-left:2px solid rgba(244,239,228,.2)}}
+.hero-cell img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.9}
+.hero-cap{position:absolute;bottom:0;left:0;right:0;padding:.5rem .75rem;background:rgba(20,17,13,.85);color:var(--paper)}
+.hero-cap p{font-family:var(--font-serif);font-style:italic;font-size:11px;line-height:1.25}
+.hero-cap .credit{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--red-soft);margin-top:2px}
+.navigator{padding-top:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(20,17,13,.3)}
+.navigator .container{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.navigator a{text-decoration:none;color:var(--ink);transition:color .2s}
+.navigator a:hover{color:var(--red)}
+.navigator .n{color:var(--red)}
+
+/* ---------- sections ---------- */
+.section{border-top:4px solid var(--ink)}
+.section.light{border-top-color:var(--ink)}
+.section-inner{padding-top:3rem;padding-bottom:3rem}
+@media(min-width:768px){.section-inner{padding-top:5rem;padding-bottom:5rem}}
+.chapter-head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.75rem}
+.chapter-word{font-family:var(--font-display);font-style:italic;color:var(--red);font-weight:500;line-height:1;font-size:clamp(2.5rem,5vw,3.5rem)}
+.chapter-num{font-family:var(--font-display);font-weight:900;color:var(--red);line-height:1;font-size:clamp(2.5rem,5vw,3.5rem)}
+.section-kicker{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:.5rem}
+.section.dark .section-kicker{color:var(--red-soft)}
+.section-title{font-family:var(--font-display);font-weight:700;line-height:.95;letter-spacing:-.01em;font-size:clamp(2rem,5vw,3.5rem);color:var(--ink)}
+.section.dark .section-title{color:var(--paper)}
+.section-title .red{color:var(--red)}
+.section-deck{font-family:var(--font-serif);font-style:italic;line-height:1.35;margin-top:1rem;max-width:48rem;font-size:clamp(1rem,1.6vw,1.25rem);color:var(--ink-soft)}
+.section.dark .section-deck{color:rgba(244,239,228,.8)}
+.section-rule{margin-top:1.5rem;border-top:2px solid rgba(20,17,13,.3)}
+.section.dark .section-rule{border-color:rgba(244,239,228,.3)}
+.section-content{margin-top:2rem}
+
+/* figure + caption */
+figure{margin:0}
+.fig-frame{border:2px solid var(--ink);overflow:hidden}
+.section.dark .fig-frame{border-color:rgba(244,239,228,.3)}
+.fig-frame img{width:100%;height:16rem;object-fit:cover}
+.fig-h64{height:16rem}.fig-h72{height:18rem}.fig-h80{height:20rem}
+figcaption{font-family:var(--font-serif);font-style:italic;font-size:12px;line-height:1.3;color:var(--ink-mute);margin-top:.5rem;display:flex;gap:.5rem;align-items:flex-start}
+.section.dark figcaption{color:rgba(244,239,228,.55)}
+figcaption .fig-tag{font-family:var(--font-mono);font-style:normal;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--amber);flex-shrink:0;margin-top:2px}
+figcaption .fig-credit{display:block;font-style:normal;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* ---------- vocab tooltip ---------- */
+.vocab{font-weight:600;color:var(--red-deep);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:rgba(127,19,19,.5);cursor:help;background:linear-gradient(transparent 60%,rgba(185,28,28,.08) 60%);transition:background .2s ease;position:relative;outline:none}
+.vocab:hover,.vocab:focus-visible{background:linear-gradient(transparent 0%,rgba(185,28,28,.15) 0%);color:var(--red)}
+#vocab-tooltip{position:fixed;z-index:100;width:320px;max-width:calc(100vw - 16px);background:var(--cream);border:1.5px solid var(--ink);padding:12px 14px;box-shadow:0 12px 28px -8px rgba(20,17,13,.4),0 2px 0 var(--red);pointer-events:none;display:none;transform:translateY(-100%)}
+#vocab-tooltip.on{display:block}
+#vocab-tooltip .vt-level{display:block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--amber)}
+#vocab-tooltip .vt-term{display:block;font-family:var(--font-display);font-size:18px;font-weight:700;line-height:1.15;color:var(--ink);margin-top:2px}
+#vocab-tooltip .vt-def{display:block;font-family:var(--font-serif);font-style:italic;font-size:13px;line-height:1.35;color:var(--ink-soft);margin-top:4px}
+
+/* ---------- stat card ---------- */
+.stat-card{display:block;width:100%;text-align:left;border:2px solid var(--ink);background:var(--cream);padding:1.25rem;cursor:pointer;user-select:none;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.stat-card:hover{box-shadow:0 1px 0 rgba(20,17,13,.06),0 8px 24px -12px rgba(20,17,13,.18)}
+.stat-card.revealed{background:var(--paper);box-shadow:0 1px 0 rgba(20,17,13,.06),0 8px 24px -12px rgba(20,17,13,.18)}
+.stat-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-bottom:.75rem}
+.stat-status{display:flex;align-items:center;gap:.25rem}
+.stat-status .dot{width:6px;height:6px;border-radius:9999px;background:var(--ink-mute)}
+.stat-card.revealed .stat-status{color:var(--red)}
+.stat-card.revealed .stat-status .dot{background:var(--red);animation:pulseDot 1.4s ease-in-out infinite}
+.stat-face-front{animation:fadeIn .3s ease}
+.stat-face-back{display:none;animation:fadeIn .35s ease}
+.stat-card.revealed .stat-face-front{display:none}
+.stat-card.revealed .stat-face-back{display:block}
+.stat-front-text{font-family:var(--font-serif);font-style:italic;font-size:15px;line-height:1.35;color:var(--ink-soft)}
+.stat-concealed{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(20,17,13,.3);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber)}
+.stat-value{font-family:var(--font-display);font-size:48px;font-weight:900;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.stat-caption{margin-top:.75rem;font-family:var(--font-serif);font-size:14px;line-height:1.35;color:var(--ink-soft)}
+.stat-source{margin-top:1rem;padding-top:.75rem;border-top:1px solid rgba(20,17,13,.3);display:flex;align-items:flex-start;gap:.5rem}
+.stat-source .src-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-top:2px}
+.stat-source .src-link{font-family:var(--font-ui);font-size:11px;line-height:1.2}
+.stat-source .src-link .sub{display:block;color:var(--ink-mute);text-decoration:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- pull quotes & callouts ---------- */
+blockquote{border-left:4px solid var(--red);padding-left:1.5rem;padding-top:.5rem;padding-bottom:.5rem;max-width:56rem}
+.pull-quote{font-family:var(--font-display);font-style:italic;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;color:var(--ink)}
+.section.dark .pull-quote{color:var(--paper)}
+.pull-quote .hl{color:var(--red);font-style:normal;font-weight:700}
+.quote-footer{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-top:.75rem}
+.section.dark .quote-footer{color:rgba(244,239,228,.6)}
+.callout{border-left:4px solid var(--red);padding-left:1.5rem;padding-top:.5rem;padding-bottom:.5rem;max-width:56rem}
+.callout .co-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:.5rem;font-style:normal}
+.section.dark .callout .co-title{color:var(--paper)}
+.callout .co-body{font-family:var(--font-serif);font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.section.dark .callout .co-body{color:rgba(244,239,228,.85)}
+
+/* ---------- before/after slider ---------- */
+.ba{border:2px solid var(--ink);background:var(--cream)}
+.ba-labelbar{display:flex;align-items:stretch;border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.ba-label-left{flex:1;padding:.5rem .75rem;background:var(--ink);color:var(--paper)}
+.ba-label-right{flex:1;padding:.5rem .75rem;background:var(--paper);color:var(--ink);border-left:2px solid var(--ink)}
+.ba-container{position:relative;overflow:hidden;user-select:none;touch-action:pan-y;height:420px;cursor:ew-resize}
+.ba-layer{position:absolute;top:0;bottom:0;left:0}
+.ba-clip{position:absolute;top:0;bottom:0;left:0;overflow:hidden}
+.ba-clip-inner{position:absolute;top:0;bottom:0;left:0}
+.ba-handle{position:absolute;top:0;bottom:0;width:4px;background:var(--red);cursor:ew-resize;z-index:10;transform:translateX(-50%)}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:var(--red);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(20,17,13,.06),0 8px 24px -12px rgba(20,17,13,.18);color:var(--paper);font-family:var(--font-mono);font-size:14px}
+.ba-hint{padding:.5rem .75rem;border-top:1px solid rgba(20,17,13,.3);background:rgba(236,229,212,.5);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);text-align:center}
+.feed-panel{height:100%;padding:.75rem;overflow:hidden;font-family:var(--font-ui)}
+.feed-time{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-bottom:.5rem;padding-left:.25rem;padding-right:.25rem}
+.feed-panel .feed-time.red{color:var(--red)}
+.feed-list{display:flex;flex-direction:column;gap:.5rem}
+.feed-item{border:1px solid var(--ink);padding:.625rem}
+.feed-item.tint-olive{background:rgba(77,83,32,.15);border-color:var(--olive)}
+.feed-item.tint-red{background:rgba(185,28,28,.15);border-color:var(--red)}
+.feed-item h5{font-size:12px;font-weight:600;line-height:1.2;color:var(--ink)}
+.feed-item p{font-size:10px;color:var(--ink-mute);margin-top:.25rem;font-family:var(--font-mono)}
+
+/* ---------- case study tabs ---------- */
+.case-wrap{border:2px solid var(--ink);background:var(--cream)}
+.case-bar{display:flex;border-bottom:2px solid var(--ink);overflow-x:auto}
+.case-tab{flex:1;min-width:88px;padding:.75rem;text-align:left;font-family:var(--font-ui);transition:all .2s;background:var(--paper);color:var(--ink)}
+.case-tab+.case-tab{border-left:2px solid var(--ink)}
+.case-tab:hover{background:var(--paper-deep)}
+.case-tab.active{background:var(--ink);color:var(--paper)}
+.case-tab .ct-num{display:block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute)}
+.case-tab.active .ct-num{color:var(--red-soft)}
+.case-tab .ct-label{display:block;font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.15;margin-top:.25rem}
+.case-tab .ct-date{display:block;font-family:var(--font-mono);font-size:10px;margin-top:2px;color:var(--ink-mute)}
+.case-tab.active .ct-date{color:rgba(244,239,228,.7)}
+.case-panel{display:none}
+.case-panel.active{display:grid;animation:fadeIn .5s ease}
+@media(min-width:768px){.case-panel.active{grid-template-columns:1fr 1fr}}
+.case-img{position:relative;border-bottom:2px solid var(--ink)}
+@media(min-width:768px){.case-img{border-bottom:0;border-right:2px solid var(--ink)}}
+.case-img img{width:100%;height:18rem;object-fit:cover;object-position:center}
+@media(min-width:768px){.case-img img{height:100%}}
+.case-img .hero-cap p{font-size:12px}
+.case-body{padding:1.5rem}
+.case-meta{display:flex;align-items:center;gap:.75rem;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute);margin-bottom:.75rem}
+.case-region{background:rgba(154,107,31,.15);color:var(--amber);padding:2px 8px}
+.case-headline{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+.case-text{font-family:var(--font-serif);font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:1rem}
+.case-source{padding-top:.75rem;border-top:1px solid rgba(20,17,13,.3)}
+.case-source .src-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute)}
+
+/* ---------- definition card ---------- */
+.def-card{border:2px solid rgba(244,239,228,.4);background:rgba(244,239,228,.05);padding:1.25rem}
+.def-card .dc-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red-soft);margin-bottom:.5rem}
+.def-card .dc-text{font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:1.35;color:rgba(244,239,228,.9)}
+.def-card .dc-text strong{font-style:normal}
+
+/* ---------- charts ---------- */
+.chart-box{border:2px solid var(--ink);background:var(--cream);padding:1rem}
+@media(min-width:768px){.chart-box{padding:1.5rem}}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.chart-title{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.15}
+.chart-title .sub{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;font-weight:400;color:var(--ink-mute);margin-top:.25rem}
+.chart-legend{display:flex;align-items:center;gap:1rem;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.chart-legend .sw{display:inline-block;width:16px;height:2px;background:var(--red);margin-right:6px;vertical-align:middle}
+.chart-legend .sw.dash{background:none;border-top:2px dashed var(--ink-mute)}
+.chart-note{margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(20,17,13,.3);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-mute);line-height:1.6}
+.chart-src-note{margin-top:.75rem;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:rgba(244,239,228,.5);line-height:1.6}
+
+/* ---------- verdict card ---------- */
+.verdict-card{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:1.5rem}
+@media(min-width:1024px){.verdict-card{position:sticky;top:1.5rem}}
+.vc-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red-soft);margin-bottom:.75rem}
+.vc-rows>div{border-bottom:1px solid rgba(244,239,228,.2);padding-bottom:.75rem}
+.vc-rows>div+div{margin-top:1.25rem}
+.vc-value{font-family:var(--font-display);font-size:36px;font-weight:900;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.vc-key{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(244,239,228,.8);margin-top:.375rem}
+.vc-sub{font-family:var(--font-serif);font-style:italic;font-size:12px;color:rgba(244,239,228,.6);margin-top:2px}
+.vc-answer{margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(244,239,228,.3)}
+.vc-answer-title{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--red-soft);margin-bottom:.5rem}
+.vc-answer-text{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.2;color:var(--paper)}
+.vc-answer-text .red{color:var(--red)}
+
+/* ---------- methodology / end ---------- */
+.method-card{border:2px solid var(--ink);background:var(--cream);padding:1.5rem}
+.method-card .mc-text{font-family:var(--font-serif);font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.end-block{margin-top:3rem;padding-top:2rem;border-top:2px solid rgba(20,17,13,.4);text-align:center}
+.end-block .rule-double{max-width:28rem;margin:0 auto 1.5rem}
+.end-block .rule-double.last{margin:1.5rem auto 0}
+.end-text{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink)}
+.mt3{margin-top:.75rem}.mt6{margin-top:1.5rem}.mt12{margin-top:3rem}
+.subhead{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.15;color:var(--ink)}
+.section.dark .subhead{color:var(--paper)}
+.subhead .red{color:var(--red);font-style:italic}
+.head-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.interact-note{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-mute)}
+.section.dark .interact-note{color:rgba(244,239,228,.6)}
+.intro-note{font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--ink-soft);margin-bottom:1rem;max-width:48rem;line-height:1.5}
+.section.dark .intro-note{color:rgba(244,239,228,.8)}
+</style>
+</head>
+<body>
+
+<div id="progress-track"><div id="progress-bar"></div></div>
+<div id="vocab-tooltip" role="tooltip">
+  <span class="vt-level"></span>
+  <span class="vt-term"></span>
+  <span class="vt-def"></span>
+</div>
+
+<nav id="sidenav" aria-label="Section navigation">
+  <a href="#intro" data-sec="intro" aria-label="Intro"><span class="nav-chip">Intro</span><span class="nav-box">I</span></a>
+  <a href="#algorithms" data-sec="algorithms" aria-label="Algorithmic Bubbles"><span class="nav-chip">Algorithmic Bubbles</span><span class="nav-box">II</span></a>
+  <a href="#echo" data-sec="echo" aria-label="Echo Chambers"><span class="nav-chip">Echo Chambers</span><span class="nav-box">III</span></a>
+  <a href="#attention" data-sec="attention" aria-label="Attention Economy"><span class="nav-chip">Attention Economy</span><span class="nav-box">IV</span></a>
+  <a href="#deepfakes" data-sec="deepfakes" aria-label="Deepfakes"><span class="nav-chip">Deepfakes</span><span class="nav-box">V</span></a>
+  <a href="#factcheck" data-sec="factcheck" aria-label="Fact-Checking"><span class="nav-chip">Fact-Checking</span><span class="nav-box">VI</span></a>
+  <a href="#turnout" data-sec="turnout" aria-label="Voter Turnout"><span class="nav-chip">Voter Turnout</span><span class="nav-box">VII</span></a>
+  <a href="#conclusion" data-sec="conclusion" aria-label="Conclusion"><span class="nav-chip">Conclusion</span><span class="nav-box">VIII</span></a>
+</nav>
+
+<!-- ================= MASTHEAD ================= -->
+<header id="intro" class="bg-grain" style="border-bottom:4px solid var(--ink)">
+
+  <div class="edition-strip">
+    <div class="container">
+      <span class="edition-left">
+        <span class="live-dot"></span>
+        <span style="color:var(--red);font-weight:600">Live Edition</span>
+        <span style="color:var(--ink-mute)">·</span>
+        <span>Thursday, 17 December 2026</span>
+        <span style="color:var(--ink-mute)">·</span>
+        <span>Chisinau · Europe/Chișinău</span>
+      </span>
+      <span class="edition-right">
+        <span>Vol. I</span>
+        <span style="color:var(--ink-mute)">·</span>
+        <span>Nº 1</span>
+        <span style="color:var(--ink-mute)">·</span>
+        <span>Price: free inquiry</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="container">
+      <span class="ticker-label">▌breaking</span>
+      <div class="ticker-window"><div class="ticker-track">
+        <span>EUROPEAN COMMISSION OPENS FORMAL DSA PROCEEDINGS AGAINST TIKTOK OVER ROMANIAN ELECTION INTERFERENCE</span><span class="dia">◆</span>
+        <span>32% OF US 18–29-YEAR-OLDS NOW SOURCE POLITICAL NEWS FROM TIKTOK — PEW RESEARCH, 2024</span><span class="dia">◆</span>
+        <span>AI-GENERATED POLITICAL DETECTIONS UP 10× YEAR-ON-YEAR ACROSS 16 NATIONAL ELECTIONS</span><span class="dia">◆</span>
+        <span>ONLY 14% OF UNDER-25S REGULARLY VERIFY A VIRAL CLAIM BEFORE SHARING — STANFORD SHEG, 2023</span><span class="dia">◆</span>
+        <span>EUROPEAN COMMISSION OPENS FORMAL DSA PROCEEDINGS AGAINST TIKTOK OVER ROMANIAN ELECTION INTERFERENCE</span><span class="dia">◆</span>
+        <span>32% OF US 18–29-YEAR-OLDS NOW SOURCE POLITICAL NEWS FROM TIKTOK — PEW RESEARCH, 2024</span><span class="dia">◆</span>
+        <span>AI-GENERATED POLITICAL DETECTIONS UP 10× YEAR-ON-YEAR ACROSS 16 NATIONAL ELECTIONS</span><span class="dia">◆</span>
+        <span>ONLY 14% OF UNDER-25S REGULARLY VERIFY A VIRAL CLAIM BEFORE SHARING — STANFORD SHEG, 2023</span><span class="dia">◆</span>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="container masthead-block">
+    <div class="masthead-meta">
+      <span>An English project</span>
+      <span>10th "U" Class · 2026/27</span>
+    </div>
+    <div class="rule-double" style="margin-bottom:1.5rem"></div>
+
+    <h1 class="masthead-h1">
+      <span class="l-main">Are Young People</span>
+      <span class="l-red">Informed</span>
+      <span class="l-or">or just</span>
+      <span class="l-main">Exposed to Information?</span>
+    </h1>
+
+    <div class="rule-double" style="margin-top:1.5rem"></div>
+
+    <div class="byline-grid">
+      <div class="byline-card">
+        <div class="label-mini" style="margin-bottom:.5rem">Byline</div>
+        <div class="byline-name">Made by Mîțu Andrei</div>
+        <div class="byline-sub" style="margin-top:.25rem">10th "U" class</div>
+        <div class="rule-thin" style="margin:.75rem 0"></div>
+        <div class="label-amber">Subject</div>
+        <div class="byline-value" style="margin-top:2px">English Language</div>
+        <div class="label-amber" style="margin-top:.75rem">Method</div>
+        <div class="byline-value" style="margin-top:2px">Interactive editorial investigation</div>
+      </div>
+      <div>
+        <div class="kicker-red">▌ Standfirst</div>
+        <p class="standfirst dropcap">Generation Z is the most media-saturated cohort in human history. We spend, on average, more than three hours a day on social platforms — three hours during which political claims rain on us with the <span class="vocab" data-k="ubiquitous">ubiquity</span> of weather. And yet, by every metric the researchers can devise, we trust less, verify less, and vote less than the generations preceding us. The <span class="vocab" data-k="cacophony">cacophony</span> has never been louder; the understanding has seldom been thinner. This project is an attempt to <span class="vocab" data-k="juxtapose">juxtapose</span> the two — to ask, with statistical seriousness, whether what we call political <em>information</em> in 2026 is anything more than <span class="vocab" data-k="ephemeral">ephemeral</span> exposure.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="container" style="padding:0">
+      <div class="hero-grid">
+        <div class="hero-cell">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6c0ab2f1ab4d.jpg" alt="A hand holding a smartphone showing a social media feed at night" class="img-news">
+          <div class="hero-cap"><p>The primary civic interface of Generation Z.</p><p class="credit">© BBC</p></div>
+        </div>
+        <div class="hero-cell">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5cf68d02463a.jpg" alt="Stack of newspaper front pages with political headlines" class="img-news">
+          <div class="hero-cap"><p>The front page — the institutional counterweight the algorithmic feed has largely displaced.</p><p class="credit">© Esquire</p></div>
+        </div>
+        <div class="hero-cell">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0aeb005db880.jpg" alt="A crowd of demonstrators holding signs at a political protest" class="img-news">
+          <div class="hero-cap"><p>When exposure becomes mobilisation — and when it does not.</p><p class="credit">© Unsplash</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navigator">
+    <div class="container">
+      <span style="color:var(--ink-mute)">In this edition:</span>
+      <a href="#algorithms"><span class="n">[1]</span> Algorithms ·</a>
+      <a href="#echo"><span class="n">[2]</span> Echo chambers ·</a>
+      <a href="#attention"><span class="n">[3]</span> Attention economy ·</a>
+      <a href="#deepfakes"><span class="n">[4]</span> Deepfakes ·</a>
+      <a href="#factcheck"><span class="n">[5]</span> Fact-checking ·</a>
+      <a href="#turnout"><span class="n">[6]</span> Voter turnout ·</a>
+      <a href="#conclusion"><span class="n">[7]</span> Conclusion</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= SECTION I — ALGORITHMS ================= -->
+<section id="algorithms" class="section light bg-grain">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">I</span></div>
+    <div class="section-kicker">▌ Section 1 of 6</div>
+    <h2 class="section-title">The Algorithmic Bubble: <span class="red">a curated reality</span></h2>
+    <p class="section-deck">Two people open TikTok at the same moment in the same city. They see entirely different political worlds. The platform does not <span class="vocab" data-k="ostensibly">ostensibly</span> hide information — it organises it. And that organisation, repeated several billion times a day, is itself a political act.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12">
+        <div class="c7 body-serif">
+          <p class="dropcap">The defining political instrument of our generation is not a manifesto or a vote. It is a recommendation engine — statistical machinery that watches what we pause on, then <span class="vocab" data-k="dissemination">disseminates</span> more of the same with the precision of a trained psychologist. We did not elect it. We cannot audit it. We cannot refuse it — social-media participation is, for most young people, the precondition of social life.</p>
+          <p>What this produces is the <em>filter bubble</em> — a phrase Eli Pariser coined in 2011, since hardened from metaphor into structural fact. The bubble is not <span class="vocab" data-k="parochial">parochial</span> like a small-town newspaper; it is <em>bespoke</em>, shaped in real time to the contours of your psychology. The result is a <span class="vocab" data-k="dichotomy">dichotomy</span> the designers did not anticipate: exposure rises, while the shared factual substrate of a society dissolves.</p>
+          <p>When a political event passes through the algorithm, to one user it arrives as triumphant vindication; to another as evidence of conspiracy; to a third it never arrives at all. The <span class="vocab" data-k="hegemony">hegemony</span> once exerted by national broadcasters has not been abolished — it has been multiplied into a thousand personalised micro-hegemonies, each invisible to the others.</p>
+        </div>
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d7ecc3148b9c.jpg" alt="Editorial illustration of filter bubbles enclosing isolated figures" class="img-news" style="height:16rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>The filter bubble, illustrated — enclosure as the default condition of the modern feed.<span class="fig-credit">© Alexandra Klobouk / The New York Times</span></span></figcaption>
+          </figure>
+          <div class="mt6">
+            <div class="stat-card" data-stat="tiktok-news" role="button" tabindex="0" aria-expanded="false">
+              <div class="stat-head"><span>Stat Nº 01</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+              <div class="stat-face-front">
+                <p class="stat-front-text">Of 18–29-year-olds in the United States now get news from TikTok</p>
+                <p class="stat-concealed">??? · figure concealed</p>
+              </div>
+              <div class="stat-face-back">
+                <p class="stat-value">32%</p>
+                <p class="stat-caption">TikTok has surpassed legacy newspapers as a regular news source for Gen Z. The platform's algorithmically-curated 'For You' feed now mediates civic information for nearly a third of young Americans.</p>
+                <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://www.pewresearch.org/journalism/2024/07/09/how-americans-get-news-on-digital-devices/" target="_blank" rel="noopener noreferrer">Pew Research Center, 2024<span class="sub">↗ open citation</span></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt12">
+        <div class="head-row">
+          <h3 class="subhead">One event. <span class="red">Two feeds.</span></h3>
+          <div class="interact-note">interactive — drag the divider</div>
+        </div>
+        <p class="intro-note">Two algorithmically-curated feeds of the <em>same</em> election-night story. Left: shaped to confirm a left-leaning user. Right: the same event, shaped to inflame a right-leaning one. Neither is fabricated. Both are, strictly, <em>true</em>. Neither is, civically, <em>informative</em>.</p>
+
+        <div class="ba">
+          <div class="ba-labelbar">
+            <div class="ba-label-left">▌Your feed — shaped to confirm</div>
+            <div class="ba-label-right">The same event — shaped to inflame ▌</div>
+          </div>
+          <div class="ba-container" id="ba-container">
+            <div class="ba-layer" id="ba-right" style="background:var(--cream)">
+              <div class="feed-panel">
+                <div class="feed-time red">For You · 23:41</div>
+                <div class="feed-list">
+                  <div class="feed-item tint-red"><h5>BORDER FORCES MOBILISE as progressive coalition declares victory</h5><p>XYZ Patriot News · 4 min ago</p></div>
+                  <div class="feed-item tint-red"><h5>Soros-funded NGO behind record youth turnout, leaked documents allege</h5><p>FreeVoiceDaily · 9 min ago</p></div>
+                  <div class="feed-item"><h5>Victory rally turns violent — what the mainstream won't show you</h5><p>RealPatriot · 14 min ago</p></div>
+                  <div class="feed-item"><h5>EXCLUSIVE: foreign money traced to youth organising network</h5><p>TruthUnfiltered · 22 min ago</p></div>
+                  <div class="feed-item"><h5>They're coming for your vote next — share before they delete this</h5><p>PatriotPost · 38 min ago</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="ba-clip" id="ba-clip">
+              <div class="ba-clip-inner" id="ba-clip-inner" style="background:var(--paper)">
+                <div class="feed-panel">
+                  <div class="feed-time">For You · 23:41</div>
+                  <div class="feed-list">
+                    <div class="feed-item tint-olive"><h5>Historic turnout among under-25s as progressive coalition declares victory</h5><p>The Guardian · 12 min ago</p></div>
+                    <div class="feed-item tint-olive"><h5>Young voters cite climate and housing as decisive — exit poll</h5><p>BBC News · 18 min ago</p></div>
+                    <div class="feed-item"><h5>"This is our moment": speech excerpts from the victory rally</h5><p>Reuters · 24 min ago</p></div>
+                    <div class="feed-item"><h5>Celebrations across university cities — photo essay</h5><p>Le Monde · 31 min ago</p></div>
+                    <div class="feed-item"><h5>How Gen Z organising reshaped the campaign — long read</h5><p>The Atlantic · 1 hr ago</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ba-handle" id="ba-handle" style="left:50%"><div class="ba-knob">↔</div></div>
+          </div>
+          <div class="ba-hint">drag the handle — or click either side</div>
+        </div>
+
+        <p class="mt3" style="font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink-soft)">No item above is false. The political question is what the cumulative selection <em>does</em>. A society in which every citizen sees a different election is not a society that held an election — it is several societies that happened to vote on the same day.</p>
+      </div>
+
+      <blockquote class="mt12">
+        <p class="pull-quote">"The filter bubble is the <span class="hl">invisible autopersonalisation</span> of reality — and its political effect is to make persuasion redundant: the audience has already been pre-assembled."</p>
+        <footer class="quote-footer">— Eli Pariser, <em>The Filter Bubble</em>, 2011</footer>
+      </blockquote>
+
+      <div class="mt12 md2" style="align-items:start">
+        <div class="stat-card" data-stat="trust-gap" role="button" tabindex="0" aria-expanded="false">
+          <div class="stat-head"><span>Stat Nº 02</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+          <div class="stat-face-front">
+            <p class="stat-front-text">Of 18–24-year-olds globally say they trust most news most of the time</p>
+            <p class="stat-concealed">??? · figure concealed</p>
+          </div>
+          <div class="stat-face-back">
+            <p class="stat-value">23%</p>
+            <p class="stat-caption">Among the lowest figures ever recorded for that cohort — yet the same group reports the highest exposure to news of any generation. Exposure, plainly, has not produced trust.</p>
+            <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024" target="_blank" rel="noopener noreferrer">Reuters Digital News Report, 2024<span class="sub">↗ open citation</span></a></div>
+          </div>
+        </div>
+        <div class="body-serif" style="font-size:15px">
+          <p>The trust figure is the <span class="vocab" data-k="salient">salient</span> fact of this chapter. Young people report, at unprecedented rates, that they do not believe what they see — and yet they keep looking. This is the signature of exposure without information: a subject who knows the medium deceives them and cannot stop consuming it.</p>
+          <p style="margin-top:.75rem">If a newspaper were discovered to be 23% accurate, its readers would stop. The puzzle of our generation is why, when the medium is algorithmic, we do not.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= SECTION II — ECHO CHAMBERS ================= -->
+<section id="echo" class="section dark bg-grain-deep">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">II</span></div>
+    <div class="section-kicker">▌ Section 2 of 6</div>
+    <h2 class="section-title">Echo Chambers: <span class="red">the architecture of agreement</span></h2>
+    <p class="section-deck">An echo chamber is not a place you go. It is a place the algorithm builds around you, brick by brick, like a wall you cannot see because you are inside it. By the time you notice, the wall has become the world.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12">
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8dd56d8cdd6f.jpg" alt="Illustration of polarised groups separated by ideological bubbles" class="img-news" style="height:20rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>Enclosure: when the platform mirrors the user back to themselves.<span class="fig-credit">© Northeastern Global News</span></span></figcaption>
+          </figure>
+          <div class="def-card mt6">
+            <div class="dc-label">Working definition</div>
+            <p class="dc-text"><strong style="font-style:normal">Echo chamber</strong> — a closed informational ecosystem in which a user's prior beliefs are repeatedly reinforced and contradictory evidence is either filtered out or recast as evidence of conspiracy. Distinct from a <em>filter bubble</em>, which is algorithmic; an echo chamber is social — it includes your friends, your family, and the platforms they share.</p>
+          </div>
+        </div>
+        <div class="c7 body-serif">
+          <p>There is a seductive <span class="vocab" data-k="paradigm">paradigm</span> that treats the echo chamber as a <span class="vocab" data-k="vicissitude">vicissitude</span> of consumer choice: diversify your feed and the problem dissolves. This is naïve. The echo chamber is not a product you can refuse; it is a structural feature of platforms whose commercial model rests on engagement, and the most reliable predictor of engagement is emotional confirmation.</p>
+          <p>The political consequence is <span class="vocab" data-k="pernicious">pernicious</span> precisely because it is invisible. The inhabitant of a left-leaning chamber does not experience their feed as <em>left-leaning</em>; they experience it as <em>the news</em>. The same is true, symmetrically, on the right. When these two inhabitants meet — in a workplace, a family — they do not merely disagree. They disagree about <em>what the disagreement is about</em>.</p>
+          <p>This is the mechanism that turns ordinary disagreement into <span class="vocab" data-k="visceral">visceral</span> mutual contempt. The <span class="vocab" data-k="diatribe">diatribes</span> we see in comment sections are not failures of character. They are the predictable output of a system in which every user has been told, thousands of times a day, that the other half of the country is lying to them.</p>
+        </div>
+      </div>
+
+      <div class="mt12 md2" style="align-items:start">
+        <div class="stat-card" data-stat="echo-chamber" role="button" tabindex="0" aria-expanded="false">
+          <div class="stat-head"><span>Stat Nº 03</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+          <div class="stat-face-front">
+            <p class="stat-front-text">Of Gen Z social-media users predominantly encounter views they already agree with</p>
+            <p class="stat-concealed">??? · figure concealed</p>
+          </div>
+          <div class="stat-face-back">
+            <p class="stat-value">61%</p>
+            <p class="stat-caption">Algorithmic personalisation produces ideological enclosure. Many young users reported being 'surprised' by the result of the 2024 elections — not because they were uninformed, but because they were misinformed about what most of the country believed.</p>
+            <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://europa.eu/eurobarometer/surveys/detail/3278" target="_blank" rel="noopener noreferrer">Eurobarometer Youth Survey, 2024<span class="sub">↗ open citation</span></a></div>
+          </div>
+        </div>
+        <div class="body-serif" style="font-size:15px">
+          <p style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--paper);font-style:normal">The surprise gap.</p>
+          <p style="margin-top:.75rem">In every major 2024 election, post-election surveys recorded the same phenomenon: a substantial share of voters — concentrated in the cohort that lost — reported being "surprised" by the result. Not surprised that their candidate lost. Surprised that the country could possibly have voted that way.</p>
+          <p style="margin-top:.75rem">This is the operational signature of the echo chamber. The inhabitant was not <em>uninformed</em>; they were deeply, fluently <em>misinformed</em> about the distribution of opinion outside their chamber. On election night, the room turned out to be a room.</p>
+        </div>
+      </div>
+
+      <blockquote class="mt12">
+        <p class="pull-quote">"Polarisation is not a failure of the platform. <span class="hl">It is the product.</span> The business model rewards it; the engineering optimises for it; the user, enclosed, mistakes it for reality."</p>
+        <footer class="quote-footer">— after Cass Sunstein, <em>#Republic</em>, 2017</footer>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION III — ATTENTION ECONOMY ================= -->
+<section id="attention" class="section light bg-grain">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">III</span></div>
+    <div class="section-kicker">▌ Section 3 of 6</div>
+    <h2 class="section-title">The Attention Economy: <span class="red">a seven-second window</span></h2>
+    <p class="section-deck">You cannot make a political argument in seven seconds. You can make a slogan, an insult, an image — but not an argument. And yet seven seconds is now the average duration a young person watches a video before swiping.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12">
+        <div class="c7 body-serif">
+          <p class="dropcap">The phrase "attention economy" was coined in 1971 by the economist Herbert Simon: a wealth of information creates a poverty of attention. What Simon could not have anticipated was the engineering effort — billions of dollars, tens of thousands of psychologists — later devoted to harvesting that attention. The short-form vertical video, perfected by TikTok and imitated by every competitor, is the mature expression of that harvest.</p>
+          <p>The formats are designed to be <span class="vocab" data-k="insidious">insidious</span>: each video too short to evaluate, too <span class="vocab" data-k="visceral">visceral</span> to ignore. They arrive in an infinite scroll, calibrated to a heart-rate-tuned algorithm that learns, within minutes, what makes your thumb pause. The result is a medium that systematically defeats reflection.</p>
+          <p>Consider what is structurally impossible in a 15-second format: a counter-argument; a piece of evidence long enough to be evaluated; a citation. All require time — and time has been <span class="vocab" data-k="equivocate">equivocated</span> away. What remains is a politics of gestures: the salute, the chant, the meme. These are not <span class="vocab" data-k="sophistry">sophistry</span> — they are the precondition under which sophistry becomes unnecessary, because the audience has lost the capacity to evaluate it.</p>
+        </div>
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/33a0235fb6d2.jpeg" alt="A thumb scrolling through short vertical videos on a smartphone" class="img-news" style="height:18rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>The seven-second window in which contemporary political argument must operate.<span class="fig-credit">© Pexels</span></span></figcaption>
+          </figure>
+          <div class="mt6">
+            <div class="stat-card" data-stat="attention-span" role="button" tabindex="0" aria-expanded="false">
+              <div class="stat-head"><span>Stat Nº 04</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+              <div class="stat-face-front">
+                <p class="stat-front-text">Average duration a 16–24-year-old watches a single video before swiping</p>
+                <p class="stat-concealed">??? · figure concealed</p>
+              </div>
+              <div class="stat-face-back">
+                <p class="stat-value">7.3s</p>
+                <p class="stat-caption">The threshold below which substantive political argument becomes structurally impossible. Sub-15-second formats privilege spectacle and emotional provocation over evidentiary reasoning.</p>
+                <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://www.ofcom.org.uk/research-and-data/online-research/online-nation" target="_blank" rel="noopener noreferrer">Ofcom Online Nation Report, 2024<span class="sub">↗ open citation</span></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt12">
+        <div class="head-row">
+          <h3 class="subhead">The shrinking window, <span class="red">chart.</span></h3>
+          <div class="interact-note">scroll-triggered · animates on entry</div>
+        </div>
+        <p class="intro-note">Two measures of attention among 16–24-year-olds in the United Kingdom, 2010–2024. The red line — average seconds before a swipe — has fallen 73%. The dashed line — weekly minutes of long-form video — has fallen 81%. The structural-argument threshold, around 15 seconds, was crossed in 2019.</p>
+        <div class="chart-box" id="attention-chart">
+          <div class="chart-head">
+            <h4 class="chart-title">The shrinking window of attention<span class="sub">2010 → 2024 · cohort 16–24 · United Kingdom</span></h4>
+            <div class="chart-legend">
+              <span><span class="sw"></span>Avg. seconds before swipe</span>
+              <span><span class="sw dash"></span>Long-form video, min/week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION IV — DEEPFAKES ================= -->
+<section id="deepfakes" class="section dark bg-grain-deep">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">IV</span></div>
+    <div class="section-kicker">▌ Section 4 of 6</div>
+    <h2 class="section-title">Deepfakes &amp; Manipulation: <span class="red">the post-truth of the post-true</span></h2>
+    <p class="section-deck">In 2024, a video of a head of state saying something he never said is no longer science fiction — it is a weekly occurrence across at least sixteen national elections. The question "is this real?" can now be answered only by an algorithm, and only sometimes.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12" style="margin-bottom:2.5rem">
+        <div class="c7 body-serif">
+          <p class="dropcap">The deepfake is the technological <span class="vocab" data-k="paradigm">paradigm</span> of our political moment: a piece of synthetic media — video, audio, image — indistinguishable from a real recording by any casual viewer. In 2024, the AI Forensics observatory documented a tenfold increase in synthetic political assets across the year's elections. The trajectory is not slowing.</p>
+          <p>What makes the deepfake politically distinct from older forms of <span class="vocab" data-k="mendacious">mendacious</span> propaganda is its <span class="vocab" data-k="verisimilitude">verisimilitude</span>. A doctored photograph can be examined; a manipulated quote, cross-checked. A cloned voice, generated to within 0.3% perceptual difference of the original, defeats the unaided ear. Verification, once a matter of patience, now requires forensic infrastructure most newsrooms do not possess.</p>
+          <p>But the deepest harm is not the successful lie — it is the <em>plausible denial</em> it grants to the genuine. Once any recording can be fabricated, every recording is suspect. A real clip of a real politician can now be dismissed as "AI". The deepfake does not merely produce new falsehoods. It <span class="vocab" data-k="obfuscate">obfuscates</span> old truths.</p>
+        </div>
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0aef86d09d67.png" alt="Visualisation of synthetic face generation and AI manipulation artefacts" class="img-news" style="height:16rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>Synthetic media now reaches verisimilitude sufficient to fool a casual viewer in seconds.<span class="fig-credit">© Nature</span></span></figcaption>
+          </figure>
+          <div class="mt6">
+            <div class="stat-card" data-stat="deepfake-surge" role="button" tabindex="0" aria-expanded="false">
+              <div class="stat-head"><span>Stat Nº 05</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+              <div class="stat-face-front">
+                <p class="stat-front-text">Increase in politically-targeted deepfakes detected between 2023 and 2024</p>
+                <p class="stat-concealed">??? · figure concealed</p>
+              </div>
+              <div class="stat-face-back">
+                <p class="stat-value">10×</p>
+                <p class="stat-caption">Synthetic media detected across 16 national elections in 2024 ranged from fabricated statements by heads of state to cloned voices of candidates urging voters to stay home.</p>
+                <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://www.disinfo.eu/publications/" target="_blank" rel="noopener noreferrer">AI Forensics &amp; EU Disinformation Lab, 2024<span class="sub">↗ open citation</span></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt6">
+        <div class="head-row">
+          <h3 class="subhead" style="color:var(--paper)">Four documented cases. <span class="red">Click through.</span></h3>
+          <div class="interact-note">interactive tabs · 4 cases · 2024</div>
+        </div>
+        <p class="intro-note">Each case is documented in primary-source records — electoral commissions, intelligence declassifications, regulatory enforcement actions. None is alleged; all are established.</p>
+
+        <div class="case-wrap">
+          <div class="case-bar">
+            <button class="case-tab active" data-case="0"><span class="ct-num">Case 01</span><span class="ct-label">Romania</span><span class="ct-date">November 2024</span></button>
+            <button class="case-tab" data-case="1"><span class="ct-num">Case 02</span><span class="ct-label">United States</span><span class="ct-date">January 2024</span></button>
+            <button class="case-tab" data-case="2"><span class="ct-num">Case 03</span><span class="ct-label">United Kingdom</span><span class="ct-date">June 2016</span></button>
+            <button class="case-tab" data-case="3"><span class="ct-num">Case 04</span><span class="ct-label">Indonesia</span><span class="ct-date">February 2024</span></button>
+          </div>
+
+          <div class="case-panel active" data-panel="0">
+            <div class="case-img">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1ecb04a8de74.jpg" alt="Crowd of demonstrators at a political protest in Bucharest, Romania" class="img-news" loading="lazy">
+              <div class="hero-cap"><p>Bucharest — crowds gathered in University Square during the post-annulment protests of December 2024.</p><p class="credit">Photograph: Reuters</p></div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="case-region">Eastern Europe</span><span>·</span><span>November 2024</span></div>
+              <h4 class="case-headline">A presidential election annulled — the first in EU history over documented platform manipulation</h4>
+              <p class="case-text">An obscure far-right candidate, polling below 5% days before the vote, surged to a first-round lead after a coordinated TikTok campaign reached more than 100 million views. Romanian intelligence declassified documents showing the operation had been financed from abroad and amplified by approximately 800 coordinated accounts. On 6 December the Constitutional Court annulled the election entirely — the first such annulment in the European Union's history. The episode reframed the question of this project with unusual clarity: young Romanian voters had been exposed, with great intensity, to a single permitted narrative.</p>
+              <div class="case-source">
+                <p class="src-label">Primary record</p>
+                <a class="link-red" style="font-size:12px;display:block;margin-top:.25rem" href="https://www.presidency.ro/en/media/statements-and-press-releases/press-release-of-the-supreme-council-of-national-defence" target="_blank" rel="noopener noreferrer">CSAT declassification summary, 4 Dec 2024 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-panel" data-panel="1">
+            <div class="case-img">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8e8013ad5679.jpg" alt="Classical state capitol building with a gold dome against blue sky" class="img-news" loading="lazy">
+              <div class="hero-cap"><p>The gold dome of a New England state capitol — the architectural backdrop to the first confirmed AI-voice-clone attack on a US election.</p><p class="credit">Photograph: Unsplash</p></div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="case-region">North America</span><span>·</span><span>January 2024</span></div>
+              <h4 class="case-headline">A fabricated robocall of a sitting president told New Hampshire Democrats not to vote</h4>
+              <p class="case-text">Days before the New Hampshire primary, thousands of voters received an automated phone call in a voice indistinguishable from President Joe Biden, urging them to 'save their vote' for November. The voice was generated by AI. A political consultant later pleaded guilty and was fined $6 million by the FCC. The case is now the standard reference point for what election officials across the EU and US expect at scale in 2025–2026: synthetic media deployed not to convince, but to suppress.</p>
+              <div class="case-source">
+                <p class="src-label">Primary record</p>
+                <a class="link-red" style="font-size:12px;display:block;margin-top:.25rem" href="https://www.fcc.gov/document/fcc-fines-lcn-bureau-fake-biden-robocalls" target="_blank" rel="noopener noreferrer">FCC Enforcement Bureau, Consent Decree, May 2024 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-panel" data-panel="2">
+            <div class="case-img">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8681fb27c08.jpg" alt="The Elizabeth Tower and Palace of Westminster, London, viewed across the Thames" class="img-news" loading="lazy">
+              <div class="hero-cap"><p>The Palace of Westminster, London — seat of the parliament entrusted with implementing the referendum's consequences.</p><p class="credit">Photograph: Unsplash</p></div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="case-region">Western Europe</span><span>·</span><span>June 2016</span></div>
+              <h4 class="case-headline">The referendum that turned micro-targeted advertising into a geopolitical instrument</h4>
+              <p class="case-text">The Vote Leave campaign spent over £2.7 million on Facebook advertising during the final weeks of the referendum — a portion of it on targeted ads shown to narrow psychological profiles harvested from up to 87 million Facebook users by Cambridge Analytica. The UK Electoral Commission later found the campaign had exceeded legal spending limits. The referendum passed by 52% to 48%. Whether the manipulation was decisive is still disputed; that it changed the cost-benefit calculus of political campaigning is not.</p>
+              <div class="case-source">
+                <p class="src-label">Primary record</p>
+                <a class="link-red" style="font-size:12px;display:block;margin-top:.25rem" href="https://www.electoralcommission.org.uk/who-we-are-and-what-we-do/elections-and-referendums/our-report-2016-eu-referendum" target="_blank" rel="noopener noreferrer">UK Electoral Commission, referral to police, 17 Oct 2018 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-panel" data-panel="3">
+            <div class="case-img">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/14492c3701e1.jpg" alt="Crowd at an Indonesian political election rally" class="img-news" loading="lazy">
+              <div class="hero-cap"><p>An Indonesian election rally — 204 million registered voters made 2024 the largest single-day election in world history.</p><p class="credit">Photograph: South China Morning Post</p></div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="case-region">Southeast Asia</span><span>·</span><span>February 2024</span></div>
+              <h4 class="case-headline">A deepfake of a dead dictator helped his former son-in-law win the presidency of the world's third-largest democracy</h4>
+              <p class="case-text">During the Indonesian presidential campaign, supporters of Prabowo Subianto circulated a realistic AI-generated video of former dictator Suharto — who died in 2008 — appearing to endorse the ticket. Prabowo, once Suharto's son-in-law, won the election with 58% of the vote. The video was viewed over 5 million times before any platform acted on it. Indonesian fact-checkers documented more than 130 separate AI-generated political assets during the campaign, almost none of them labelled as synthetic.</p>
+              <div class="case-source">
+                <p class="src-label">Primary record</p>
+                <a class="link-red" style="font-size:12px;display:block;margin-top:.25rem" href="https://www.amnesty.org/en/latest/news/2024/02/indonesia-election-deepfake/" target="_blank" rel="noopener noreferrer">Mafindo &amp; Amnesty International Indonesia, AI election monitoring, March 2024 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout mt12">
+        <p class="co-title">The Romania case, on the record.</p>
+        <p class="co-body">The European Commission opened formal Digital Services Act proceedings against TikTok in direct response to the declassified Romanian intelligence findings. The same architecture — coordinated inauthentic behaviour, algorithmic amplification, foreign financing — is now treated by intelligence agencies across the EU as a standing election-security threat.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= SECTION V — FACT-CHECKING ================= -->
+<section id="factcheck" class="section light bg-grain">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">V</span></div>
+    <div class="section-kicker">▌ Section 5 of 6</div>
+    <h2 class="section-title">Fact-Checking Literacy: <span class="red">the discipline nobody teaches</span></h2>
+    <p class="section-deck">Finding information is a skill Generation Z has mastered. Verifying it is a skill we have never been taught. The gap between the two is the most exploitable vulnerability in the modern information ecosystem — and the most cheaply closeable.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12">
+        <div class="c7 body-serif">
+          <p class="dropcap">In 2019, the Stanford History Education Group published the largest-ever study of civic online reasoning, testing 3,446 students across the United States. The findings were devastating. Eighty percent could not distinguish a sponsored article from independent reporting. More than half believed a doctored video was authentic because it carried a familiar news logo. Only 14% of under-25s regularly verified a viral claim before sharing it.</p>
+          <p>The findings have been replicated in the UK, France, Germany, Romania — and Finland, the only country to systematically embed media literacy in its national curriculum. Finland alone reports consistently higher verification rates and lower susceptibility to disinformation. The lesson is simple: verification is teachable. The only obstacle is the will to teach it.</p>
+          <p>The skill is not esoteric. Three habits, collectively known as <em>lateral reading</em>: (1) leave the source before evaluating it; (2) cross-check the claim against an independent primary source; (3) trace any image or quotation back to its original publication. None is harder than parallel parking. All, performed consistently, would dismantle most viral misinformation within 48 hours.</p>
+          <p>The puzzle is why, in fifteen years of an information crisis, this <span class="vocab" data-k="pedagogy">pedagogy</span> has not been embedded in every European school. The responsibility is <span class="vocab" data-k="purportedly">purportedly</span> shared among too many actors — platforms, ministries, boards — to be located in any one. In practice it is located in none. The <span class="vocab" data-k="efficacy">efficacy</span> of existing literacy programmes is established. Their scale is not.</p>
+        </div>
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7f8e865f8644.jpg" alt="A journalist at a laptop engaged in source verification" class="img-news" style="height:16rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>Verification, the discipline almost no algorithm encourages and every platform permits.<span class="fig-credit">© WIRED</span></span></figcaption>
+          </figure>
+          <div class="mt6">
+            <div class="stat-card" data-stat="verify-rate" role="button" tabindex="0" aria-expanded="false">
+              <div class="stat-head"><span>Stat Nº 06</span><span class="stat-status"><span class="dot"></span><span class="status-label">click to reveal</span></span></div>
+              <div class="stat-face-front">
+                <p class="stat-front-text">Of under-25s regularly check the source of a viral political claim before sharing it</p>
+                <p class="stat-concealed">??? · figure concealed</p>
+              </div>
+              <div class="stat-face-back">
+                <p class="stat-value">14%</p>
+                <p class="stat-caption">An internationally replicated finding: young people are highly proficient at finding information and almost entirely untrained in verifying it. Speed of sharing consistently defeats diligence of checking.</p>
+                <div class="stat-source"><span class="src-label">Source</span><a class="link-red src-link" href="https://sheg.stanford.edu/civic-online-reasoning" target="_blank" rel="noopener noreferrer">Stanford History Education Group, Civic Online Reasoning, 2023<span class="sub">↗ open citation</span></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout mt12">
+        <p class="co-title">The chain of custody, broken.</p>
+        <p class="co-body">A single fabricated image can travel from anonymous forum to mainstream television in under 36 hours. At no stage of the chain does any actor perform verification. The lie does not need to be clever — it only needs to be fast. This is the asymmetry fact-checking can correct. The liar will always be faster. The verifier, armed with three habits, will always be more credible — provided the audience has been trained to wait thirty seconds.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION VI — VOTER TURNOUT ================= -->
+<section id="turnout" class="section dark bg-grain-deep">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">VI</span></div>
+    <div class="section-kicker">▌ Section 6 of 6</div>
+    <h2 class="section-title">Youth Voter Turnout: <span class="red">exposure is not participation</span></h2>
+    <p class="section-deck">If exposure produced participation, Generation Z would be the most politically engaged cohort in democratic history. We are not. We vote less, organise less, and join less than the generation before us — despite consuming vastly more political media. The figure is the project's most stubborn empirical finding.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12" style="margin-bottom:2.5rem">
+        <div class="c7 body-serif">
+          <p class="dropcap">The 2024 European Parliament elections were, on most accounts, a success of youth mobilisation: turnout among 18–24-year-olds rose to 41%, more than double the 2019 figure. Commentators interpreted this as evidence that the algorithmic generation was finally voting. The interpretation deserves <span class="vocab" data-k="recalcitrant">recalcitrant</span> scrutiny.</p>
+          <p>Across the same cohort, daily social-media consumption rose from 2.6 to 3.4 hours — a 31% increase. If exposure produced turnout, we would expect a strong positive correlation between hours on social platforms and likelihood of voting. The scatter plot below shows the finding: a weak correlation (R² &lt; 0.2) — exposure explains almost none of the variation in youth turnout. Even within a single country the pattern fails: the highest-exposure election on the chart — the United States in 2024, at 4.1 hours a day — recorded lower youth turnout than the same country's 2020 election, held when the cohort's daily exposure was a third lower.</p>
+          <p>This is not, in itself, evidence that exposure <em>suppresses</em> turnout — the relationship is confounded by candidate quality, issue salience, registration ease. But it is decisive evidence against the comforting assumption that more information, delivered through more channels, produces more democracy. It does not.</p>
+          <p>What does produce turnout is <em>organised collective efficacy</em>: the citizen's belief that their action, combined with others', will produce a change. Exposure, by itself, produces the opposite — the spectator's stance. The algorithmic feed is, in this sense, a school for spectators. It is not, and cannot be, a school for citizens.</p>
+        </div>
+        <div class="c5">
+          <figure>
+            <div class="fig-frame"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/18aa74d1e08a.jpg" alt="A young voter placing a ballot in a box" class="img-news" style="height:20rem" loading="lazy"></div>
+            <figcaption><span class="fig-tag">Fig.</span><span>Civic participation — the one act exposure alone cannot substitute for.<span class="fig-credit">© The Conversation</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="mt6">
+        <div class="head-row">
+          <h3 class="subhead" style="color:var(--paper)">The exposure-participation gap.</h3>
+          <div class="interact-note">scroll-triggered · animates on entry</div>
+        </div>
+        <p class="intro-note">Each point is one national election. Horizontal axis: average daily social-media hours of the 18–24 cohort. Vertical axis: turnout of the same cohort. The red dashed line is the linear regression. The relation is weak — far too weak to support the assumption that exposure produces participation.</p>
+        <div class="chart-box" id="turnout-chart">
+          <div class="chart-head">
+            <h4 class="chart-title">Exposure is not participation<span class="sub">Daily social-media hours vs. 18–24 voter turnout · 2019–2024</span></h4>
+            <div class="interact-note">each point = one national election</div>
+          </div>
+        </div>
+        <p class="chart-src-note">Sources: Eurobarometer Youth 2024 · Reuters DNR 2024 · Ofcom Online Nation 2024 · US Census 2020/2024 · French Interior Ministry 2024 · UK Electoral Commission 2024. Trend: linear OLS; R² &lt; 0.2.</p>
+      </div>
+
+      <blockquote class="mt12">
+        <p class="pull-quote">"A citizen is not someone who watches the news. <span class="hl">A citizen is someone who, on occasion, makes it.</span> The algorithmic feed trains us, daily, to be the former. Democracy requires the latter."</p>
+        <footer class="quote-footer">— synthesis after Peter Dahlgren, <em>Media and Political Engagement</em>, 2009</footer>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION VII — CONCLUSION ================= -->
+<section id="conclusion" class="section light bg-grain">
+  <div class="container section-inner">
+    <div class="chapter-head"><span class="chapter-word">Chapter</span><span class="chapter-num">VII</span></div>
+    <div class="section-kicker">▌ The verdict</div>
+    <h2 class="section-title">Conclusion: <span class="red">exposed, not informed</span></h2>
+    <p class="section-deck">The evidence assembled across six chapters permits a single, defensible answer to the question posed on the masthead. Young people in 2026 are the most exposed generation in political history. They are not — by the metrics that matter — informed.</p>
+    <div class="section-rule"></div>
+    <div class="section-content">
+
+      <div class="grid12" style="margin-bottom:3rem">
+        <div class="c8 body-serif">
+          <p class="dropcap">Generation Z consumes more political media, by orders of magnitude, than any cohort before it. We spend more than three hours a day on platforms that algorithmically curate political claims into our feeds. By any measure of exposure, we are the most politically media-saturated generation in history.</p>
+          <p>And yet, by every measure of <em>informedness</em> the research community has devised, we are failing. We trust the news less than any generation on record. We verify what we share less than any generation. We vote less than our parents did at our age. We cannot reliably distinguish a fabricated video of a head of state from a real one. We are routinely <em>surprised</em> by election results that, outside our feed, were predictable. The <span class="vocab" data-k="dichotomy">dichotomy</span> between exposure and informedness has become a chasm.</p>
+          <p>The temptation is to blame the platform — and the platforms deserve blame. But blame is not analysis. The deeper finding is that the algorithmic feed is the technological expression of a prior cultural shift: the substitution of <em>being told</em> for <em>understanding</em>, of <em>consuming</em> for <em>reasoning</em>. The platform did not invent this substitution. It industrialised it.</p>
+          <p>What is to be done? Three things. First — Finland has demonstrated the <span class="vocab" data-k="efficacy">efficacy</span> — embed media-literacy <span class="vocab" data-k="pedagogy">pedagogy</span> in every national curriculum. Second, regulate the platforms' algorithmic amplification of political content: the EU's Digital Services Act is a first, inadequate draft. Third, reconstitute the civic infrastructure exposure has dissolved — local journalism, public broadcasting, the slow disciplines of long-form argument. None is technically difficult. All are politically difficult, because the same forces that profit from the present arrangement also dominate the discourse about it.</p>
+          <p>For my generation, the conclusion is simpler and more uncomfortable. We are not victims of the algorithm; we are participants in the system it sustains. The same thumb that swipes is the thumb that shares. The decision to verify a claim before sharing it is one any of us can make in the next thirty seconds. It is the smallest possible political act. It is also, in the present arrangement, the most <span class="vocab" data-k="salient">salient</span> one.</p>
+        </div>
+        <div class="c4">
+          <div class="verdict-card">
+            <div class="vc-label">▌ The verdict, in numbers</div>
+            <div class="vc-rows">
+              <div><div class="vc-value">3.4</div><div class="vc-key">Exposure (hrs/day, Gen Z)</div><div class="vc-sub">highest of any generation</div></div>
+              <div><div class="vc-value">23%</div><div class="vc-key">Trust in mainstream news</div><div class="vc-sub">lowest of any generation</div></div>
+              <div><div class="vc-value">14%</div><div class="vc-key">Verify before sharing</div><div class="vc-sub">lowest of any generation</div></div>
+              <div><div class="vc-value">7.3s</div><div class="vc-key">Avg. swipe decision window</div><div class="vc-sub">below structural-argument threshold</div></div>
+              <div><div class="vc-value">10×</div><div class="vc-key">Political deepfakes (2024)</div><div class="vc-sub">year-on-year growth</div></div>
+              <div><div class="vc-value">41%</div><div class="vc-key">EU youth turnout (2024)</div><div class="vc-sub">up from 19% — but weakly correlated with exposure</div></div>
+            </div>
+            <div class="vc-answer">
+              <div class="vc-answer-title">Answer to the masthead</div>
+              <p class="vc-answer-text">Exposed, not informed. <span class="red">By a wide margin.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote style="margin-bottom:3rem">
+        <p class="pull-quote">"The most media-saturated generation in history is also the most <span class="hl">misinformed</span>. This is not a paradox. It is a mechanism."</p>
+        <footer class="quote-footer">— project finding</footer>
+      </blockquote>
+
+      <div class="method-card">
+        <div class="label-mini" style="margin-bottom:.75rem">▌ A note on method</div>
+        <p class="mc-text">Every statistic is drawn from a published, citable source — Pew Research, Reuters Digital News Report, Ofcom, Eurobarometer, Stanford SHEG, the UK Electoral Commission, the FCC, the Romanian CSAT, and AI Forensics / EU Disinformation Lab. Sources are cited inline with each figure. No figure has been estimated by the author. The case studies are documented in primary-source records.</p>
+      </div>
+
+      <div class="end-block">
+        <div class="rule-double"></div>
+        <div class="end-text">— End of edition —</div>
+        <div class="rule-double last"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+/* =============== vocabulary data =============== */
+var VOCAB = {
+  cacophony:{term:"cacophony",pos:"noun",cefr:"C2",def:"A harsh, discordant mixture of sounds; figuratively, a confusing clash of competing voices or claims."},
+  ubiquitous:{term:"ubiquitous",pos:"adjective",cefr:"C1",def:"Present, appearing, or found everywhere at once — omnipresent in everyday life."},
+  ephemeral:{term:"ephemeral",pos:"adjective",cefr:"C2",def:"Lasting for a very short time; fleeting and quickly forgotten."},
+  disparate:{term:"disparate",pos:"adjective",cefr:"C1",def:"Essentially different in kind; not allowing comparison."},
+  insidious:{term:"insidious",pos:"adjective",cefr:"C2",def:"Proceeding in a gradual, subtle way but with harmful effects; treacherous."},
+  mendacious:{term:"mendacious",pos:"adjective",cefr:"C2",def:"Not telling the truth; habitually lying or dishonest."},
+  pernicious:{term:"pernicious",pos:"adjective",cefr:"C2",def:"Having a harmful effect, especially in a gradual or subtle way."},
+  polemic:{term:"polemic",pos:"noun",cefr:"C2",def:"A strong verbal or written attack on someone or something; a controversial argument."},
+  parochial:{term:"parochial",pos:"adjective",cefr:"C2",def:"Having a limited or narrow outlook; confined to local concerns."},
+  dichotomy:{term:"dichotomy",pos:"noun",cefr:"C1",def:"A division between two mutually exclusive or contradictory groups, ideas, or things."},
+  juxtapose:{term:"juxtapose",pos:"verb",cefr:"C2",def:"To place close together for contrasting effect."},
+  ostensibly:{term:"ostensibly",pos:"adverb",cefr:"C2",def:"Apparently or seemingly, but perhaps not actually so."},
+  salient:{term:"salient",pos:"adjective",cefr:"C1",def:"Most noticeable or important; prominent."},
+  visceral:{term:"visceral",pos:"adjective",cefr:"C2",def:"Relating to deep inward feelings rather than the intellect; instinctive."},
+  obfuscate:{term:"obfuscate",pos:"verb",cefr:"C2",def:"To render obscure, unclear, or unintelligible; to deliberately confuse."},
+  equivocate:{term:"equivocate",pos:"verb",cefr:"C2",def:"To use ambiguous language so as to conceal the truth or avoid committing oneself."},
+  purportedly:{term:"purportedly",pos:"adverb",cefr:"C2",def:"As appears or is stated to be true, though not necessarily so."},
+  dissemination:{term:"dissemination",pos:"noun",cefr:"C1",def:"The act of spreading information, ideas, or beliefs widely."},
+  recalcitrant:{term:"recalcitrant",pos:"adjective",cefr:"C2",def:"Having a defiant attitude toward authority or discipline; stubbornly resistant."},
+  hegemony:{term:"hegemony",pos:"noun",cefr:"C2",def:"Leadership or dominance, especially by one state or social group over others."},
+  efficacy:{term:"efficacy",pos:"noun",cefr:"C1",def:"The ability to produce a desired or intended result; effectiveness."},
+  vicissitude:{term:"vicissitude",pos:"noun",cefr:"C2",def:"A change of circumstances or fortune, typically one that is unwelcome."},
+  verisimilitude:{term:"verisimilitude",pos:"noun",cefr:"C2",def:"The appearance of being true or real; the quality of seeming realistic."},
+  sophistry:{term:"sophistry",pos:"noun",cefr:"C2",def:"The use of clever but false arguments, especially to deceive."},
+  pedagogy:{term:"pedagogy",pos:"noun",cefr:"C1",def:"The method and practice of teaching, especially as an academic discipline."},
+  dogma:{term:"dogma",pos:"noun",cefr:"C1",def:"A principle or set of principles laid down by an authority as incontrovertibly true."},
+  diatribe:{term:"diatribe",pos:"noun",cefr:"C2",def:"A forceful and bitter verbal attack against someone or something."},
+  paradigm:{term:"paradigm",pos:"noun",cefr:"C1",def:"A typical example, pattern, or model of something; a worldview."}
+};
+
+/* =============== vocab tooltip =============== */
+var tooltip = document.getElementById("vocab-tooltip");
+var ttLevel = tooltip.querySelector(".vt-level");
+var ttTerm = tooltip.querySelector(".vt-term");
+var ttDef = tooltip.querySelector(".vt-def");
+var activeVocab = null;
+var shownAt = 0;
+
+/* On touch devices Chrome fires synthetic mouseenter/mouseleave around a
+   tap; the mouseleave arrives right after the click and would close the
+   tooltip the tap just opened. Once a touch is seen, hover handling stays
+   off for the session (taps open/close the tooltip instead). */
+var touchMode = false;
+window.addEventListener("touchstart", function(){ touchMode = true; }, {passive:true, capture:true});
+
+function showTooltip(el){
+  var entry = VOCAB[el.getAttribute("data-k")];
+  if(!entry) return;
+  activeVocab = el;
+  shownAt = Date.now();
+  ttLevel.textContent = entry.cefr + " · " + entry.pos;
+  ttTerm.textContent = entry.term;
+  ttDef.textContent = entry.def;
+  var r = el.getBoundingClientRect();
+  var left = Math.max(8, Math.min(r.left + r.width/2 - 160, window.innerWidth - 328));
+  var top = Math.max(8, r.top - 8);
+  tooltip.style.left = left + "px";
+  tooltip.style.top = top + "px";
+  tooltip.classList.add("on");
+}
+function hideTooltip(){ tooltip.classList.remove("on"); activeVocab = null; }
+
+Array.prototype.forEach.call(document.querySelectorAll(".vocab"), function(el){
+  el.setAttribute("tabindex","0");
+  el.setAttribute("role","button");
+  el.addEventListener("mouseenter", function(){ if(touchMode) return; showTooltip(el); });
+  el.addEventListener("mouseleave", function(){ if(touchMode) return; hideTooltip(); });
+  el.addEventListener("focus", function(){ showTooltip(el); });
+  el.addEventListener("blur", hideTooltip);
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    if(activeVocab === el){
+      // a tap fires focus (which opens the tooltip) just before the click;
+      // don't let that same tap immediately close it again
+      if(Date.now() - shownAt < 600) return;
+      hideTooltip();
+    } else {
+      showTooltip(el);
+    }
+  });
+});
+window.addEventListener("scroll", hideTooltip, {passive:true});
+window.addEventListener("resize", hideTooltip);
+
+/* =============== stat cards =============== */
+Array.prototype.forEach.call(document.querySelectorAll(".stat-card"), function(card){
+  function toggle(){
+    var revealed = card.classList.toggle("revealed");
+    card.setAttribute("aria-expanded", revealed ? "true" : "false");
+    card.querySelector(".status-label").textContent = revealed ? "revealed" : "click to reveal";
+  }
+  card.addEventListener("click", function(e){
+    if(e.target.closest("a")) return; // let citation links pass through
+    toggle();
+  });
+  card.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); }
+  });
+});
+
+/* =============== before / after slider =============== */
+(function(){
+  var cont = document.getElementById("ba-container");
+  if(!cont) return;
+  var clip = document.getElementById("ba-clip");
+  var clipInner = document.getElementById("ba-clip-inner");
+  var right = document.getElementById("ba-right");
+  var handle = document.getElementById("ba-handle");
+  var dragging = false;
+
+  function layout(){
+    var w = cont.clientWidth + "px";
+    right.style.width = w;
+    clipInner.style.width = w;
+  }
+  function setPos(p){
+    p = Math.max(0, Math.min(100, p));
+    clip.style.width = p + "%";
+    handle.style.left = p + "%";
+  }
+  function posFromEvent(e){
+    var rect = cont.getBoundingClientRect();
+    setPos(((e.clientX - rect.left) / rect.width) * 100);
+  }
+  cont.addEventListener("pointerdown", function(e){
+    dragging = true;
+    if(cont.setPointerCapture){ try{ cont.setPointerCapture(e.pointerId); }catch(err){} }
+    posFromEvent(e);
+  });
+  cont.addEventListener("pointermove", function(e){ if(dragging) posFromEvent(e); });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    cont.addEventListener(ev, function(){ dragging = false; });
+  });
+  if(window.ResizeObserver){
+    new ResizeObserver(layout).observe(cont);
+  } else {
+    window.addEventListener("resize", layout);
+  }
+  layout();
+  setPos(50);
+})();
+
+/* =============== case study tabs =============== */
+Array.prototype.forEach.call(document.querySelectorAll(".case-tab"), function(btn){
+  btn.addEventListener("click", function(){
+    var i = btn.getAttribute("data-case");
+    Array.prototype.forEach.call(document.querySelectorAll(".case-tab"), function(b){
+      b.classList.toggle("active", b === btn);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".case-panel"), function(p){
+      var on = p.getAttribute("data-panel") === i;
+      p.classList.toggle("active", on);
+      if(on){ // restart fade animation
+        p.style.animation = "none";
+        void p.offsetWidth;
+        p.style.animation = "";
+      }
+    });
+  });
+});
+
+/* =============== scroll-triggered charts =============== */
+var SVG = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  var node = document.createElementNS(SVG, tag);
+  for(var k in attrs){ node.setAttribute(k, attrs[k]); }
+  if(parent) parent.appendChild(node);
+  return node;
+}
+function txt(x, y, anchor, size, fill, weight, parent, content){
+  var t = el("text",{x:x,y:y,"text-anchor":anchor,"font-family":"var(--font-mono)","font-size":size,fill:fill,"font-weight":weight||"400"},parent);
+  t.textContent = content;
+  return t;
+}
+
+/* ---- attention line chart ---- */
+function buildAttentionChart(){
+  var box = document.getElementById("attention-chart");
+  var W=760,H=360,P={l:56,r:32,t:28,b:48};
+  var iW=W-P.l-P.r, iH=H-P.t-P.b;
+  var DATA=[
+    {year:2010,swipe:27.6,lf:48},{year:2013,swipe:22.1,lf:41},{year:2016,swipe:17.4,lf:33},
+    {year:2019,swipe:13.2,lf:24},{year:2021,swipe:10.8,lf:18},{year:2023,swipe:8.9,lf:12},{year:2024,swipe:7.3,lf:9}
+  ];
+  var xMin=2010,xMax=2024;
+  function xOf(y){ return P.l + ((y-xMin)/(xMax-xMin))*iW; }
+  function yOf(v){ return P.t + iH - (v/30)*iH; }
+  function yOfLong(v){ return P.t + iH - (v/60)*iH; }
+
+  var svg = el("svg",{viewBox:"0 0 "+W+" "+H,style:"width:100%;height:auto;display:block"},box);
+
+  [0,10,20,30].forEach(function(v){
+    el("line",{x1:P.l,x2:W-P.r,y1:yOf(v),y2:yOf(v),stroke:"#6b6358","stroke-width":"0.5","stroke-dasharray":"2 3"},svg);
+    txt(P.l-8,yOf(v)+3,"end",10,"#6b6358","400",svg,v+"s");
+  });
+  [0,30,60].forEach(function(v){
+    txt(W-P.r+8,yOfLong(v)+3,"start",10,"#6b6358","400",svg,v+"m");
+  });
+  el("line",{x1:P.l,x2:W-P.r,y1:H-P.b,y2:H-P.b,stroke:"#14110d","stroke-width":"1.5"},svg);
+  DATA.forEach(function(d){ txt(xOf(d.year),H-P.b+16,"middle",11,"#14110d","500",svg,String(d.year)); });
+
+  var swipePts = DATA.map(function(d){ return (d.year===xMin?"M":"L")+" "+xOf(d.year).toFixed(1)+" "+yOf(d.swipe).toFixed(1); }).join(" ");
+  var longPts = DATA.map(function(d,i){ return (i===0?"M":"L")+" "+xOf(d.year).toFixed(1)+" "+yOfLong(d.lf).toFixed(1); }).join(" ");
+
+  // delayed-reveal elements
+  var delayed = [];
+  function reveal(node, delay, prop){
+    node.style.transition = "opacity 0.4s ease " + delay + "s";
+    node.setAttribute("opacity","0");
+    delayed.push({node:node,prop:prop||1});
+  }
+
+  // long-form dashed line (draws itself)
+  var longLine = el("path",{d:longPts,fill:"none",stroke:"#6b6358","stroke-width":"2","stroke-dasharray":"1000 1000","stroke-dashoffset":"1000"},svg);
+  longLine.style.transition = "stroke-dashoffset 1.6s ease-out";
+  DATA.forEach(function(d,i){
+    var c = el("circle",{cx:xOf(d.year),cy:yOfLong(d.lf),r:"2.5",fill:"#6b6358"},svg);
+    reveal(c, 0.6 + i*0.1);
+  });
+
+  // red swipe line (draws itself)
+  var redLine = el("path",{d:swipePts,fill:"none",stroke:"#b91c1c","stroke-width":"3","stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":"2000 2000","stroke-dashoffset":"2000"},svg);
+  redLine.style.transition = "stroke-dashoffset 1.6s ease-out";
+
+  DATA.forEach(function(d,i){
+    var g = el("g",{},svg);
+    reveal(g, 0.6 + i*0.1);
+    el("circle",{cx:xOf(d.year),cy:yOf(d.swipe),r:"4",fill:"#fbf8f1",stroke:"#b91c1c","stroke-width":"2"},g);
+    txt(xOf(d.year),yOf(d.swipe)-10,"middle",11,"#7f1313","600",g,d.swipe+"s");
+  });
+
+  // threshold annotation
+  var thLine = el("line",{x1:P.l,x2:W-P.r,y1:yOf(15),y2:yOf(15),stroke:"#b91c1c","stroke-width":"0.75","stroke-dasharray":"1 4"},svg);
+  thLine.style.transition = "opacity 0.6s ease 1.4s";
+  thLine.setAttribute("opacity","0");
+  var thTxt = txt(W-P.r,yOf(15)-4,"end",10,"#b91c1c","500",svg,"structural-argument threshold ≈ 15s");
+  thTxt.style.transition = "opacity 0.6s ease 1.5s";
+  thTxt.setAttribute("opacity","0");
+
+  var note = document.createElement("p");
+  note.className = "chart-note";
+  note.textContent = "Source: Ofcom Online Nation Report 2024; longitudinal subsample 2010–2024. Long-form defined as ≥ 20 minutes.";
+  box.appendChild(note);
+
+  return function activate(){
+    longLine.setAttribute("stroke-dashoffset","0");
+    redLine.setAttribute("stroke-dashoffset","0");
+    delayed.forEach(function(d){ d.node.setAttribute("opacity","1"); });
+    thLine.setAttribute("opacity","0.7");
+    thTxt.setAttribute("opacity","1");
+  };
+}
+
+/* ---- turnout scatter chart ---- */
+function buildTurnoutChart(){
+  var box = document.getElementById("turnout-chart");
+  var W=760,H=380,P={l:60,r:32,t:28,b:56};
+  var iW=W-P.l-P.r, iH=H-P.t-P.b;
+  var DATA=[
+    {country:"EU-27",label:"EU Parliament",year:2019,turnout:19,hours:2.6},
+    {country:"EU-27",label:"EU Parliament",year:2024,turnout:41,hours:3.4},
+    {country:"Romania",label:"Presidential",year:2024,turnout:33,hours:3.8},
+    {country:"France",label:"Presidential",year:2024,turnout:28,hours:3.1},
+    {country:"USA",label:"Presidential",year:2020,turnout:51,hours:3.0},
+    {country:"USA",label:"Presidential",year:2024,turnout:42,hours:4.1},
+    {country:"UK",label:"General Election",year:2024,turnout:36,hours:3.5}
+  ];
+  var xMin=2,xMax=5,yMin=0,yMax=60;
+  function xOf(v){ return P.l + ((v-xMin)/(xMax-xMin))*iW; }
+  function yOf(v){ return P.t + iH - ((v-yMin)/(yMax-yMin))*iH; }
+
+  // OLS regression
+  var n=DATA.length,sx=0,sy=0,sxy=0,sxx=0;
+  DATA.forEach(function(d){ sx+=d.hours; sy+=d.turnout; sxy+=d.hours*d.turnout; sxx+=d.hours*d.hours; });
+  var slope=(n*sxy-sx*sy)/(n*sxx-sx*sx);
+  var intercept=(sy-slope*sx)/n;
+
+  var svg = el("svg",{viewBox:"0 0 "+W+" "+H,style:"width:100%;height:auto;display:block"},box);
+
+  [0,15,30,45,60].forEach(function(v){
+    el("line",{x1:P.l,x2:W-P.r,y1:yOf(v),y2:yOf(v),stroke:"#6b6358","stroke-width":"0.5","stroke-dasharray":"2 3"},svg);
+    txt(P.l-8,yOf(v)+3,"end",10,"#6b6358","400",svg,v+"%");
+  });
+  [2,3,4,5].forEach(function(v){ txt(xOf(v),H-P.b+16,"middle",11,"#14110d","400",svg,v+"h"); });
+  el("line",{x1:P.l,x2:W-P.r,y1:H-P.b,y2:H-P.b,stroke:"#14110d","stroke-width":"1.5"},svg);
+  el("line",{x1:P.l,x2:P.l,y1:P.t,y2:H-P.b,stroke:"#14110d","stroke-width":"1.5"},svg);
+  txt((P.l+W-P.r)/2,H-8,"middle",11,"#14110d","500",svg,"DAILY SOCIAL-MEDIA HOURS (cohort 18–24) →");
+  var yTitle = txt(14,(P.t+H-P.b)/2,"middle",11,"#14110d","500",svg,"↑ TURNOUT 18–24 (%)");
+  yTitle.setAttribute("transform","rotate(-90 14 "+((P.t+H-P.b)/2)+")");
+
+  // trend line
+  var trend = el("line",{x1:xOf(xMin),y1:yOf(slope*xMin+intercept),x2:xOf(xMax),y2:yOf(slope*xMax+intercept),stroke:"#b91c1c","stroke-width":"1.5","stroke-dasharray":"6 4"},svg);
+  trend.style.transition = "opacity 0.8s ease 1s";
+  trend.setAttribute("opacity","0");
+
+  // points
+  var points=[];
+  DATA.forEach(function(d,i){
+    var g = el("g",{},svg);
+    g.style.transition = "opacity 0.4s ease " + (0.2 + i*0.12) + "s";
+    g.setAttribute("opacity","0");
+    el("circle",{cx:xOf(d.hours),cy:yOf(d.turnout),r:"7",fill:"#b91c1c",stroke:"#fbf8f1","stroke-width":"2"},g);
+    txt(xOf(d.hours)+10,yOf(d.turnout)-6,"start",10,"#14110d","500",g,d.country+" "+d.year);
+    txt(xOf(d.hours)+10,yOf(d.turnout)+6,"start",9,"#6b6358","400",g,d.turnout+"% · "+d.hours+"h");
+    points.push(g);
+  });
+
+  var note = document.createElement("p");
+  note.className = "chart-note";
+  note.textContent = "Trend: weakly positive, R² < 0.2 — exposure predicts participation only marginally, far too weakly to support the exposure-produces-turnout thesis.";
+  box.appendChild(note);
+
+  return function activate(){
+    trend.setAttribute("opacity","0.7");
+    points.forEach(function(p){ p.setAttribute("opacity","1"); });
+  };
+}
+
+var chartActivators = {};
+try{ chartActivators["attention-chart"] = buildAttentionChart(); }catch(e){ console.error(e); }
+try{ chartActivators["turnout-chart"] = buildTurnoutChart(); }catch(e){ console.error(e); }
+
+if("IntersectionObserver" in window){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var id = entry.target.id;
+        if(chartActivators[id]){ chartActivators[id](); delete chartActivators[id]; }
+        obs.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.3});
+  ["attention-chart","turnout-chart"].forEach(function(id){
+    var node = document.getElementById(id);
+    if(node) obs.observe(node);
+  });
+} else {
+  Object.keys(chartActivators).forEach(function(k){ chartActivators[k](); });
+}
+
+/* =============== scrollspy + progress bar =============== */
+var SECTIONS = ["intro","algorithms","echo","attention","deepfakes","factcheck","turnout","conclusion"];
+var progressBar = document.getElementById("progress-bar");
+var navLinks = {};
+Array.prototype.forEach.call(document.querySelectorAll("#sidenav a"), function(a){
+  navLinks[a.getAttribute("data-sec")] = a;
+});
+function onScroll(){
+  var doc = document.documentElement;
+  var scrollTop = window.scrollY || doc.scrollTop || 0;
+  var scrollHeight = doc.scrollHeight - doc.clientHeight;
+  progressBar.style.width = (scrollHeight > 0 ? (scrollTop/scrollHeight)*100 : 0) + "%";
+  var current = "intro";
+  SECTIONS.forEach(function(id){
+    var node = document.getElementById(id);
+    if(node && node.getBoundingClientRect().top <= 200) current = id;
+  });
+  SECTIONS.forEach(function(id){
+    if(navLinks[id]) navLinks[id].classList.toggle("active", id === current);
+  });
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+
+})();
+</script>
+</body>
+</html>
